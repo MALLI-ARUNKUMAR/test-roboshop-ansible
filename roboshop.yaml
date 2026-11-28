@@ -3,7 +3,7 @@
   connection: local
   vars:
     ami_id: ami-0055977a6e828a4f4
-    security_group: sgr-0950cb49a72c3168d
+    security_group: sg-03326489dae6d8836
     env: dev
     instances:
     - mongodb
