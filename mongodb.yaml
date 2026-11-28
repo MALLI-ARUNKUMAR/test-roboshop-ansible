@@ -8,11 +8,11 @@
       dest: /etc/yum.repos.d/mongo.repo
   - name: install the mongodb
     ansible.builtin.dnf:
-      name: mongodb
+      name: mongod 
       state: present
-  - name: start and enable the mongodb
+  - name: start and enable the mongod 
     ansible.builtin.service:
-         name: mongodb
+         name: mongod 
          state: started
          enabled: yes   
   - name: enable the remote access
@@ -22,5 +22,5 @@
       replace: '0.0.0.0 '
   - name: Restart service
     ansible.builtin.service:
-      name: mongodb
+      name: mongod 
       state: restarted             
