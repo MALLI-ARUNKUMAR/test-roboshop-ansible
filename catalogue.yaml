@@ -14,8 +14,9 @@
     ansible.builtin.user:
       name: roboshop
       shell: /sbin/nologin
+      system: true
       Path: home /app
-      comment: roboshop system user
+      comment: "roboshop system user"
 
   - name: Create a directory if it does not exist
     ansible.builtin.file:
@@ -50,4 +51,3 @@
     ansible.builtin.service:
       state: present
       enabled: yes 
-      
