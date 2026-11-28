@@ -8,7 +8,7 @@
       dest: /etc/yum.repos.d/mongo.repo
   - name: install the mongodb
     ansible.builtin.dnf:
-      name: mongod 
+      name: mongodb-org 
       state: present
   - name: start and enable the mongod 
     ansible.builtin.service:
