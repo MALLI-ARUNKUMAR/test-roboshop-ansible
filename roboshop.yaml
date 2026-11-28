@@ -23,11 +23,12 @@
         Name: "{{ item }}-{{ env}}"  
     loop: "{{ instances }}"
     register:  ec2_output
+    when: action == "create"
 
   - name: print output
     ansible.builtin.debug:
       msg: "{{ ec2_output }}"  
-
+    when: action == "create"
   - name: creating the r53 records
     amazon.aws.route53:
       state: present
@@ -37,7 +38,8 @@
       ttl: 1
       value: "{{ item.instances[0].private_ip_address }}"
       wait: true
-    loop: "{{ ec2_output.results}}"  
+    loop: "{{ ec2_output.results}}" 
+    when: action == "create" 
 
   - name: creating the r53 records
     amazon.aws.route53:
@@ -49,4 +51,22 @@
       value: "{{ item.instances[0].public_ip_address }}"
       wait: true
     loop: "{{ ec2_output.results}}" 
-    when: item.item == "frontend"  
+    when: 
+    - item.item == "frontend" 
+    - action == "create"
+  - name: delete the ec2-instances
+    amazon.aws.ec2_instance:
+        state: absent
+        name: "{{ item }}-{{ env}}"
+        region: us-east-1
+        wait: true
+    loop: "{{ instances }}"  
+    when: action == "destroy"
+  - name: Delete Route53 DNS records
+    amazon.aws.route53:
+        state: absent
+        zone: "{{ domain_name }}"
+        record: "{{ item }}-{{ env }}.{{ domain_name }}"
+        type: A
+    loop: "{{ ec2_output.results }}"
+    when: action == "destroy"    
