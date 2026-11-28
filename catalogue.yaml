@@ -52,3 +52,11 @@
       state: started
       name: catalogue
       enabled: yes 
+  - name: copying the mongodb repo
+    ansible.builtin.copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+  - name: install the mongodb-mongosh 
+    ansible.builtin.dnf:
+      name: mongodb-mongosh  
+      state: present    
