@@ -10,13 +10,13 @@
       name: nodejs 
       state: present  
 
-  - name: creating the system user
+  - name: Creating the system user
     ansible.builtin.user:
       name: roboshop
       shell: /sbin/nologin
-      system: true
-      Path: home /app
+      home: /app
       comment: "roboshop system user"
+      system: yes
 
   - name: Create a directory if it does not exist
     ansible.builtin.file:
