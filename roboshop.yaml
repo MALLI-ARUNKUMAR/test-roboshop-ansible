@@ -68,5 +68,6 @@
         zone: "{{ domain_name }}"
         record: "{{ item }}-{{ env }}.{{ domain_name }}"
         type: A
-    loop: "{{ ec2_output.results }}"
+        ttl: 1
+    loop: "{{ instances }}"
     when: action == "destroy"    
