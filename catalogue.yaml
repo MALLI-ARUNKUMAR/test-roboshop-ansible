@@ -49,5 +49,5 @@
       daemon_reload: true
   - name: start and enable the catalogue services
     ansible.builtin.service:
-      state: present
+      state: started
       enabled: yes 
