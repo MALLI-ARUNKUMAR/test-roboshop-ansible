@@ -1,0 +1,53 @@
+- name: catalogue configuration
+  hosts: catalogue
+  become: yes
+  tasks:
+  - name: enable the nodejs:20
+    ansible.builtin.command: dnf module enable nodejs:20 -y
+
+  - name: install the nodejs
+    ansible.builtin.dnf:
+      name: nodejs 
+      state: present  
+
+  - name: creating the system user
+    ansible.builtin.user:
+      name: roboshop
+      shell: /sbin/nologin
+      Path: home /app
+      comment: roboshop system user
+
+  - name: Create a directory if it does not exist
+    ansible.builtin.file:
+      path: /app
+      state: directory 
+
+  - name: Download application release archive
+    ansible.builtin.get_url:
+      url: 'https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip'
+      dest: /tmp/catalogue.zip
+      
+
+  - name: Extract application code
+    ansible.builtin.unarchive:
+      src: /tmp/catalogue.zip
+      dest: /cd/app/
+      remote_src: yes   
+
+  - name: Installing the dependencies
+    community.general.npm:
+      path: /app
+      state: present
+  - name: Copy catalogue systemd service
+    ansible.builtin.copy:
+      src: catalogue.service
+      dest: /etc/systemd/system/catalogue.service
+
+  - name: systemdemonreload
+    ansible.builtin.systemd_service:
+      daemon_reload: true
+  - name: start and enable the catalogue services
+    ansible.builtin.service:
+      state: present
+      enabled: yes 
+      
