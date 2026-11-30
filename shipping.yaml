@@ -60,4 +60,10 @@
     ansible.builtin.service:
       name: shipping
       state: started
-      enabled: yes              
+      enabled: yes 
+  - name: installing the client packages
+    ansible.builtin.dnf:
+      name: mysql
+      state: present
+  - name: loading theschemas
+    ansible.builtin.command: mysql -h "{{ MYSQL_HOST }} "" -uroot -pRoboShop@1 -e 'use cities'                    
