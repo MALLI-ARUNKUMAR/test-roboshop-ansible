@@ -21,6 +21,7 @@
   - name: deleting the directory
     ansible.builtin.file:
       state: absent
+      path: /app
 
   - name: creating the directory
     ansible.builtin.file:
