@@ -35,7 +35,7 @@
 
   - name: copying the code
     ansible.builtin.get_url:
-      src: 'https://roboshop-artifacts.s3.amazonaws.com/cart-v3.zip'
+      url: 'https://roboshop-artifacts.s3.amazonaws.com/cart-v3.zip'
       dest: /tmp/cart.zip
 
   - name: Extract application code
