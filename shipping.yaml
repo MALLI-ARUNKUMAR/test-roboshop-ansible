@@ -9,7 +9,7 @@
   - name: creating the system user
     ansible.builtin.user:
       name: roboshop
-      home: app 
+      home: /app 
       shell: /sbin/nologin
       system: yes
       comment: roboshop system user
