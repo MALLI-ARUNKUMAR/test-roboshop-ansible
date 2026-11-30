@@ -38,10 +38,7 @@
       dest: /app 
       remote_src: yes 
 
-  - name: installing the packages
-    ansible.builtin.package:
-      name: mvn clean package 
-      state: present  
+  
 
   - name: installing the dependencies
     ansible.builtin.command: mvn clean package 
