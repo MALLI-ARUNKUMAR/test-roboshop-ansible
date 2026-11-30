@@ -1,0 +1,66 @@
+- name: shipping configuration
+  hosts: shipping
+  become: yes
+  tasks:
+  - name: install maven
+    ansible.builtin.dnf:
+      name: maven
+      state: present
+  - name: creating the system user
+    ansible.builtin.user:
+      name: roboshop
+      home: app 
+      shell: /sbin/nologin
+      system: yes
+      comment: roboshop system user
+  - name: deleting the app  directory
+    ansible.builtin.file:
+      state: absent
+      path: /app
+  - name: creating the app directory
+    ansible.builtin.file:
+      state: directory
+      path: /app
+
+  - name: deleting app code
+    ansible.builtin.file:
+      path: /tmp/shipping.zip
+      state: absent
+
+  - name: copying the app code
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip 
+      dest: /tmp/shipping.zip
+
+  - name: unzip the code
+    ansible.builtin.unarchive:
+      src:  /tmp/shipping.zip
+      dest: /app 
+      remote_src: yes 
+
+  - name: installing the packages
+    ansible.builtin.package:
+      name: mvn clean package 
+      state: present  
+
+  - name: installing the dependencies
+    ansible.builtin.command: mvn clean package 
+    args:
+        chdir: /app
+  - name: moving the filr
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
+    args:
+        chdir: /app 
+  - name: copying the systemfile
+    ansible.builtin.copy:
+      src: shipping.service
+      dest: /etc/systemd/system/shipping.service
+
+  - name: system daemonreload
+    ansible.builtin.systemd_reload:
+      daemon-reload: true
+  - name: start and enable the shipping
+    ansible.builtin.service:
+      name: shipping
+      state: started
+      enabled: yes              
