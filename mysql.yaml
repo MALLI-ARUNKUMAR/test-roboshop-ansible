@@ -6,9 +6,9 @@
     ansible.builtin.dnf:
       name: mysql-server
       state: present
-  - name: start and enable the mysql
+  - name: start and enable the mysqld
     ansible.builtin.service:
-      name: mysql
+      name: mysqld
       state: started
       enabled: yes
-      
+
