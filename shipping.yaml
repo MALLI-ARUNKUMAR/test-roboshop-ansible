@@ -65,5 +65,20 @@
     ansible.builtin.dnf:
       name: mysql
       state: present
-  - name: loading theschemas
-    ansible.builtin.command: mysql -h "{{ MYSQL_HOST }} "" -uroot -pRoboShop@1 -e 'use cities'                    
+  - name: load the database
+    ansible.mysql.mysql_db:
+      name: all
+      state: import
+      login_host: "{{ MYSQL_HOST }}"
+      login_user: root
+      login_password: "RoboShop@1"
+      target: "{{ item }}"
+      loop:
+        - /app/db/schema.sql
+        - /app/db/app-user.sql 
+        - /app/db/master-data.sql
+
+  - name: restarting the shipping
+    ansible.builtin.service:
+      state: restart
+      name: shipping
