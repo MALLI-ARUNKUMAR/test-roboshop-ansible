@@ -57,7 +57,7 @@
       dest: /etc/systemd/system/shipping.service
 
   - name: system daemonreload
-    ansible.builtin.systemd_reload:
+    ansible.builtin.systemd_service:
       daemon-reload: true
   - name: start and enable the shipping
     ansible.builtin.service:
