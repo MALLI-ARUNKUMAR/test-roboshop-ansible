@@ -1,0 +1,14 @@
+- name: mysql configuration
+  hosts: mysql
+  become: yes
+  tasks:
+  - name: install the mysql server
+    ansible.builtin.dnf:
+      name: mysql-server
+      state: present
+  - name: start and enable the mysql
+    ansible.builtin.service:
+      name: mysql
+      state: started
+      enabled: yes
+      
