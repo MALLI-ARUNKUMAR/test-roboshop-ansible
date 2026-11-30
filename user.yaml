@@ -33,10 +33,10 @@
       path: /tmp/user.zip
       state: absent   
 
-  - name: Copy the code
-    ansible.builtin.copy:
-        src: https://roboshop-artifacts.s3.amazonaws.com/user-v3.zip 
-        dest: /tmp/user.zip
+  - name: Download application release archive
+    ansible.builtin.get_url:
+      url: 'https://roboshop-artifacts.s3.amazonaws.com/user-v3.zip'
+      dest: /tmp/user.zip
 
   - name: Extract application code
     ansible.builtin.unarchive:
