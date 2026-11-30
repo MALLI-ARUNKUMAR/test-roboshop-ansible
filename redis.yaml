@@ -1,0 +1,5 @@
+- name: redis configuration
+  hosts: redis
+  become: yes
+  tasks:
+  - name: 
