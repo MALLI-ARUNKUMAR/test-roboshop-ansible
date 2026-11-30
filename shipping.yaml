@@ -65,6 +65,10 @@
     ansible.builtin.dnf:
       name: mysql
       state: present
+  - name: install python mysql dependencies
+    ansible.builtin.dnf:
+      name: python3-PyMySQL
+      state: present    
   - name: load the database
     community.mysql.mysql_db:
       name: all
