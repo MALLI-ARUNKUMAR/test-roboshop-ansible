@@ -8,6 +8,8 @@
       - python3.14
       - python3.14-pip
       - python3.14-devel
+      - python3-devel
+      - gcc
       state: present
      
   - name: creating the system user
@@ -38,11 +40,11 @@
       dest: /app
       remote_src: yes
   - name: Install specified python requirements
+  
     ansible.builtin.pip:
-      requirements: requirements.txt
+      requirements: /app/requirements.txt
       executable: pip3
-      chdir: /app  
-    
+      
   - name: copy the service file
     ansible.builtin.copy:
       src: payment.service
