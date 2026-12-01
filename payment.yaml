@@ -9,7 +9,8 @@
     loop:
       - python3 
       - gcc 
-      - python3-devel
+      - python3.14 
+      - python3.14-pip 
   - name: creating the system user
     ansible.builtin.user:
       name: roboshop
