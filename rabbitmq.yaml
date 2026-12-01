@@ -17,7 +17,7 @@
       name: rabbitmq-server
       state: started
       enabled: yes
-  - name: creating the user and password and setuping the password
+  - name: creating the user and password and setuping the permissions
     community.rabbitmq.rabbitmq_user:
       user: roboshop
       password: roboshop123
