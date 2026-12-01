@@ -27,7 +27,7 @@
       state: absent
   - name: downloading the code
     ansible.builtin.get_url:
-      src: 'https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip'
+      url: 'https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip'
       dest: /tmp/frontend.zip
   - name: unzip the code
     ansible.builtin.unarchive:
