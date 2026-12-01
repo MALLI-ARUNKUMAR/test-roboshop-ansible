@@ -9,11 +9,11 @@
 
   - name: rabbitmq server install
     ansible.builtin.dnf:
-      name: erlang rabbitmq-server
+      name: rabbitmq-server
       state: present
+
   - name: start and enable the rabbitmq server
     ansible.builtin.service:
       name: rabbitmq-server
       state: started
       enabled: yes
-      
