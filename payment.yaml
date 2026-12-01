@@ -38,11 +38,13 @@
       src: /tmp/payment.zip
       dest: /app
       remote_src: yes
-  - name: Install specified python requirements
+  - name: Install Python requirements
   
     ansible.builtin.pip:
       requirements: /app/requirements.txt
-      executable: pip3
+      executable: /usr/bin/pip3
+    environment:
+      CFLAGS: "-I/usr/include/python3.9"
       
   - name: copy the service file
     ansible.builtin.copy:
