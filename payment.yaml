@@ -37,12 +37,11 @@
       src: /tmp/payment.zip
       dest: /app
       remote_src: yes
-  - name: Install specified python requirements 
+  - name: Install specified python requirements
     ansible.builtin.pip:
       requirements: requirements.txt
       executable: pip3
-    args:
-        chdir: /app   
+      chdir: /app  
     
   - name: copy the service file
     ansible.builtin.copy:
