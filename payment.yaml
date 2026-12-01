@@ -41,11 +41,12 @@
     ansible.builtin.pip:
       requirements: /app/requirements.txt
       executable: pip3  
-  - name: deamon_reload
-    ansible.builtin.systemd_service:
-      daemon_reload: yes
-  - name: Restart and enable the payment service
-    ansible.builtin.service:
+  - name: deamon reload
+    systemd_service:
+      name: payment
+      daemon_reload: true
+  - name: enable and restart payment
+    service:
       name: payment
       state: restarted
       enabled: yes
