@@ -40,7 +40,11 @@
   - name: Install Python dependencies
     ansible.builtin.pip:
       requirements: /app/requirements.txt
-      executable: pip3  
+      executable: pip3
+  - name: copying the system file
+    ansible.builtin.copy:
+      src: payment.service
+      dest: /etc/systemd/system/payment.service     
   - name: deamon reload
     systemd_service:
       name: payment
