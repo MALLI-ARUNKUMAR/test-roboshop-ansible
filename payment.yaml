@@ -7,11 +7,11 @@
       name: "{{ item }}"
       state: present
     loop:
-      - python39
-      - python39-pip
-      - python39-devel
+      - python3
+      - python3-pip
+      - python3-devel
       - gcc
-      - make 
+      - make  
   - name: creating the system user
     ansible.builtin.user:
       name: roboshop
@@ -42,7 +42,7 @@
   - name: Install specified python requirements 
     ansible.builtin.pip:
       requirements: requirements.txt
-      executable: pip3.9
+      executable: pip3
       state: latest
     args:
       chdir: /app
