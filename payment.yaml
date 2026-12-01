@@ -7,10 +7,11 @@
       name: "{{ item }}"
       state: present
     loop:
-      - python3 
-      - gcc 
-      - python3.14 
-      - python3.14-pip 
+      - python39
+      - python39-pip
+      - python39-devel
+      - gcc
+      - make 
   - name: creating the system user
     ansible.builtin.user:
       name: roboshop
