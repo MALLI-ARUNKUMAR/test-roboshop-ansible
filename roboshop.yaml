@@ -40,7 +40,10 @@
       value: "{{ item.instances[0].private_ip_address }}"
       wait: true
     loop: "{{ ec2_output.results }}"
-    when: action == "create"
+    when: 
+    - action == "create"
+    - item.item != "frontend"
+
 
   - name: creating public r53 record for frontend
     amazon.aws.route53:
@@ -55,6 +58,7 @@
     when:
       - item.item == "frontend"
       - action == "create"
+
 
   - name: Delete Route53 DNS records
     amazon.aws.route53:
